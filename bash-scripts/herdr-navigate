@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+direction=${1:-}
+case "$direction" in
+    left) key="ctrl+h" ;;
+    down) key="ctrl+j" ;;
+    up) key="ctrl+k" ;;
+    right) key="ctrl+l" ;;
+    *) printf 'Usage: %s left|down|up|right\n' "$0" >&2; exit 1 ;;
+esac
+
+pane=${HERDR_ACTIVE_PANE_ID:?Run this through a Herdr keybinding}
+herdr_bin=${HERDR_BIN_PATH:-herdr}
+
+command -v jq >/dev/null || {
+    printf 'herdr-navigate requires jq\n' >&2
+    exit 1
+}
+
+process_info=$("$herdr_bin" pane process-info --pane "$pane")
+
+if printf '%s\n' "$process_info" | jq -e '
+    any(.result.process_info.foreground_processes[]?;
+        (.name | split("/") | last) == "nvim")
+' >/dev/null; then
+    "$herdr_bin" pane send-keys "$pane" "$key"
+else
+    "$herdr_bin" pane focus --pane "$pane" --direction "$direction"
+fi

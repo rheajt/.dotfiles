@@ -128,27 +128,27 @@ focus_pane_right = ""
 # On Windows, command strings run through cmd.exe /d /c.
 [[keys.command]]
 key = "ctrl+h"
-type = "plugin_action"
-command = "local.vim-navigator.left"
-description = "Vim-aware pane left"
+type = "shell"
+command = "/home/jordanrhea/projects/dotfiles/bash-scripts/herdr-navigate left"
+description = "Navigate left"
 
 [[keys.command]]
 key = "ctrl+j"
-type = "plugin_action"
-command = "local.vim-navigator.down"
-description = "Vim-aware pane down"
+type = "shell"
+command = "/home/jordanrhea/projects/dotfiles/bash-scripts/herdr-navigate down"
+description = "Navigate down"
 
 [[keys.command]]
 key = "ctrl+k"
-type = "plugin_action"
-command = "local.vim-navigator.up"
-description = "Vim-aware pane up"
+type = "shell"
+command = "/home/jordanrhea/projects/dotfiles/bash-scripts/herdr-navigate up"
+description = "Navigate up"
 
 [[keys.command]]
 key = "ctrl+l"
-type = "plugin_action"
-command = "local.vim-navigator.right"
-description = "Vim-aware pane right"
+type = "shell"
+command = "/home/jordanrhea/projects/dotfiles/bash-scripts/herdr-navigate right"
+description = "Navigate right"
 
 [[keys.command]]
 key = "prefix+alt+g"

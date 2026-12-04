@@ -5,76 +5,62 @@
     "layout": "main-vertical",
     "main_pane_size": 60
   },
-  "preset": "opencode-go",
+  "preset": "openai",
   "presets": {
     "openai": {
       "orchestrator": {
-        "model": "openai/gpt-6-astra-fast",
+        "model": "openai/gpt-6.1-sol",
+        "variant": "medium",
         "skills": [
           "*"
-        ],
-        "mcps": [
-          "*",
-          "!context7"
         ]
       },
       "oracle": {
-        "model": "openai/gpt-6-astra",
-        "variant": "xhigh",
+        "model": "openai/gpt-6.1-sol",
+        "variant": "high",
         "skills": [
           "simplify"
-        ],
-        "mcps": []
-      },
-      "librarian": {
-        "model": "openai/gpt-6-astra-fast",
-        "variant": "low",
-        "skills": [],
-        "mcps": [
-          "context7",
-          "gh_grep"
         ]
       },
       "explorer": {
-        "model": "openai/gpt-6-astra-fast",
+        "model": "openai/gpt-6-luna",
         "variant": "low",
-        "skills": [],
-        "mcps": []
+        "skills": []
       },
       "designer": {
-        "model": "openai/gpt-6-astra-fast",
-        "skills": [],
-        "mcps": []
+        "model": "openai/gpt-6-luna",
+        "variant": "medium",
+        "skills": []
       },
       "fixer": {
-        "model": "openai/gpt-6-astra-fast",
-        "variant": "xhigh",
-        "skills": [],
-        "mcps": []
+        "model": "openai/gpt-6.1-sol",
+        "variant": "low",
+        "skills": []
       }
     },
     "opencode-go": {
       "orchestrator": {
-        "model": "opencode-go/minimax-m3",
-        "variant": "thinking"
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high"
       },
       "oracle": {
-        "model": "opencode-go/qwen3.7-max",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "variant": "max"
       },
       "explorer": {
-        "model": "opencode-go/qwen3.8-flash",
+        "model": "beam-free",
         "variant": "low"
       },
       "designer": {
-        "model": "opencode-go/kimi-k2.7-code"
+        "model": "opencode-go/gemini-4-argon",
+        "variant": "medium"
       },
       "fixer": {
-        "model": "opencode-go/qwen3.8-max",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "variant": "high"
       },
       "observer": {
-        "model": "opencode-go/mimo-v2.5"
+        "model": "opencode-go/mimo-v2.6-flash"
       }
     },
     "opencode-zen-free": {

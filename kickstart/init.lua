@@ -173,10 +173,37 @@ do
   --  Use CTRL+<hjkl> to switch between windows
   --
   --  See `:help wincmd` for a list of all window commands
-  vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-  vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-  vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-  vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+  local function navigate(direction, motion)
+    local previous_window = vim.api.nvim_get_current_win()
+    vim.cmd('wincmd ' .. motion)
+
+    if vim.api.nvim_get_current_win() ~= previous_window then return end
+
+    if not vim.env.HERDR_PANE_ID or vim.fn.executable 'herdr' ~= 1 then return end
+
+    vim.system({
+      'herdr',
+      'pane',
+      'focus',
+      '--direction',
+      direction,
+      '--current',
+    }, { text = true }, function(result)
+      if result.code ~= 0 then vim.schedule(function() vim.notify('Herdr navigation failed: ' .. (result.stderr or ''), vim.log.levels.WARN) end) end
+    end)
+  end
+
+  for key, direction in pairs {
+    h = 'left',
+    j = 'down',
+    k = 'up',
+    l = 'right',
+  } do
+    local motion = key
+    local target = direction
+
+    vim.keymap.set('n', '<C-' .. motion .. '>', function() navigate(target, motion) end, { desc = 'Navigate ' .. target })
+  end
 
   -- [[ Basic Autocommands ]]
   --  See `:help lua-guide-autocommands`
@@ -793,19 +820,14 @@ do
   --  Here are some example plugins that I've included in the Kickstart repository.
   --  Uncomment any of the lines below to enable them (you will need to restart nvim).
   --
-  -- require 'kickstart.plugins.debug'
   require 'kickstart.plugins.indent_line'
-  -- require 'kickstart.plugins.lint'
   require 'kickstart.plugins.autopairs'
-  -- require 'kickstart.plugins.neo-tree'
-  -- require 'kickstart.plugins.tmux'
   require 'kickstart.plugins.sidekick'
   require 'kickstart.plugins.colorful-winsep'
   require 'kickstart.plugins.obsidian'
   require 'kickstart.plugins.snacks'
   require 'kickstart.plugins.gitsigns' -- adds gitsigns recommended keymaps
   require 'kickstart.plugins.grapple'
-  require 'kickstart.plugins.herdr-navigation'
   require 'kickstart.plugins.tiny-cmdline'
 
   -- NOTE: You can add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
