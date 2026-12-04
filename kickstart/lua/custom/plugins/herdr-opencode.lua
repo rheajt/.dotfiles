@@ -314,7 +314,7 @@ open_opencode = function(payload)
         '--direction',
         'right',
         '--ratio',
-        '0.7', -- Keep 70% for Neovim and 30% for the new right pane.
+        '0.6', -- Keep 60% for Neovim and 40% for the new right pane.
         '--cwd',
         cwd,
         '--no-focus',
